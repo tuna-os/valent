@@ -28,6 +28,14 @@ option('vapi',
 )
 
 
+# Distribution
+option('application_id',
+  description: 'Application ID of a distribution\'s own build (default: by profile)',
+         type: 'string',
+        value: '',
+)
+
+
 # Development
 option('profile',
   description: 'Build profile (default, devel)',

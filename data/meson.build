@@ -52,7 +52,7 @@ endif
 
 # Application Icon
 scalable_icondir = join_paths('icons', 'hicolor', 'scalable', 'apps')
-install_data(join_paths(scalable_icondir, '@0@.svg'.format(application_id)),
+install_data(join_paths(scalable_icondir, '@0@.svg'.format(icon_id)),
   install_dir: join_paths(datadir, scalable_icondir),
        rename: '@0@.svg'.format(application_id),
 )
@@ -62,6 +62,12 @@ install_data(join_paths(symbolic_icondir, 'ca.andyholmes.Valent-symbolic.svg'),
   install_dir: join_paths(datadir, symbolic_icondir),
        rename: '@0@-symbolic.svg'.format(application_id),
 )
+# Plugins name the original symbolic icon (libvalent-device.plugin).
+if application_id != 'ca.andyholmes.Valent'
+  install_data(join_paths(symbolic_icondir, 'ca.andyholmes.Valent-symbolic.svg'),
+    install_dir: join_paths(datadir, symbolic_icondir),
+  )
+endif
 
 
 # DBus Service

@@ -25,10 +25,29 @@ main).
 | An `app.preferences` action (`feat(gnome)`) | Desktop shells can only open the main window (`app.window`), not preferences | small upstream request | done, tested (`test-gnome-application`) |
 | Import a GSConnect identity and its paired devices | GSConnect users must re-pair today | to discuss upstream | maybe |
 
-## Build
+## Build and release
 
-Ohio ships Valent from Flathub until a carried change lands. A fork
-build is then published as a Flatpak to the tuna-os flatpark remote
-(`ca.andyholmes.Valent`, same app id, so settings and pairings carry
-over), and Ohio's preinstall switches to it. Tests follow Valent's own
-suite (`meson test`), and each carried change adds to it.
+Tuna's build carries its own app id, `org.tunaos.valent` (meson option
+`application_id`), as tuna-os/blueshell does: Flathub's
+`ca.andyholmes.Valent` is Andy Holmes' own package, and a fork published
+under the same id would be a rival build of his app. Valent's D-Bus API
+(the `ca.andyholmes.Valent.Device` interface, the device actions) is
+unchanged; only the bus name and object path follow the app id
+(`org.tunaos.valent`, `/org/tunaos/valent`). tuna-desktop's tile and the
+Files extension look for Tuna's build first and upstream's second.
+
+`.github/workflows/tuna-release.yml` builds `tuna/main` as a Flatpak on
+every push and pull request. A `tuna-v<version>` tag attaches the exported
+`/app` tree (`valent-x86_64.tar.gz`, `valent-aarch64.tar.gz`) to that tag's
+GitHub release. FlatPark (tuna-os/flatpark, `registry/org.tunaos.valent`)
+installs that tarball as extra-data and follows new releases; Ohio
+preinstalls `org.tunaos.valent` from FlatPark. Nothing is published to any
+other remote or registry.
+
+Moving from Flathub's build keeps nothing automatically, because Flatpak
+keys app data on the id: copy `~/.var/app/ca.andyholmes.Valent/config/valent`
+and `~/.var/app/ca.andyholmes.Valent/data/valent` to the same places under
+`~/.var/app/org.tunaos.valent/` before the first start, or pair again.
+
+Tests follow Valent's own suite (`meson test`), and each carried change
+adds to it.

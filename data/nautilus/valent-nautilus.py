@@ -5,10 +5,14 @@
 
 A nautilus-python extension. Selected local files go to a paired,
 connected device through Valent's public D-Bus API: the device model at
-/ca/andyholmes/Valent (org.freedesktop.DBus.ObjectManager with
+the application's object path (org.freedesktop.DBus.ObjectManager with
 ca.andyholmes.Valent.Device) and each device's `share.uris` action on
 its org.gtk.Actions. Valent itself may run as a Flatpak; this file is
 installed by the host (meson option `nautilus_extension`).
+
+Valent answers under its application id: ca.andyholmes.Valent for
+upstream's build, org.tunaos.valent for Tuna's (UPSTREAM.md). The first
+of APPS that is running is used.
 """
 
 from gi.repository import Gio, GLib, GObject
@@ -18,8 +22,11 @@ try:
 except ImportError:  # imported outside Nautilus (the tests)
     Nautilus = None
 
-BUS_NAME = "ca.andyholmes.Valent"
-OBJECT_PATH = "/ca/andyholmes/Valent"
+# (bus name, object path), in the order they are tried.
+APPS = (
+    ("org.tunaos.valent", "/org/tunaos/valent"),
+    ("ca.andyholmes.Valent", "/ca/andyholmes/Valent"),
+)
 DEVICE_IFACE = "ca.andyholmes.Valent.Device"
 STATE_CONNECTED = 1
 STATE_PAIRED = 2
@@ -59,19 +66,27 @@ def share_args(uris):
 class _Valent:
     def __init__(self, bus=None):
         self.bus = bus or Gio.bus_get_sync(Gio.BusType.SESSION, None)
+        self.bus_name = None
 
     def devices(self):
-        try:
-            reply = self.bus.call_sync(
-                BUS_NAME, OBJECT_PATH, "org.freedesktop.DBus.ObjectManager",
-                "GetManagedObjects", None, GLib.VariantType("(a{oa{sa{sv}}})"),
-                Gio.DBusCallFlags.NO_AUTO_START, TIMEOUT_MS, None)
-        except GLib.Error:
-            return []
-        return shareable_devices(reply.unpack()[0])
+        """The first running Valent's shareable devices (empty if none runs)."""
+        for bus_name, object_path in APPS:
+            try:
+                reply = self.bus.call_sync(
+                    bus_name, object_path, "org.freedesktop.DBus.ObjectManager",
+                    "GetManagedObjects", None, GLib.VariantType("(a{oa{sa{sv}}})"),
+                    Gio.DBusCallFlags.NO_AUTO_START, TIMEOUT_MS, None)
+            except GLib.Error:
+                continue
+            self.bus_name = bus_name
+            return shareable_devices(reply.unpack()[0])
+        self.bus_name = None
+        return []
 
     def share(self, path, uris):
-        self.bus.call(BUS_NAME, path, "org.gtk.Actions", "Activate", share_args(uris),
+        if self.bus_name is None:
+            return
+        self.bus.call(self.bus_name, path, "org.gtk.Actions", "Activate", share_args(uris),
                       None, Gio.DBusCallFlags.NO_AUTO_START, -1, None, None, None)
 
 

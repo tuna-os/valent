@@ -36,6 +36,13 @@ if get_option('profile') == 'devel'
 else
   application_id = 'ca.andyholmes.Valent'
 endif
+# The icon the application icon is installed from, before any override.
+icon_id = application_id
+
+# A distribution's own build of Valent (a fork published under its own id)
+if get_option('application_id') != ''
+  application_id = get_option('application_id')
+endif
 
 
 #

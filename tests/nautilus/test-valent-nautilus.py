@@ -9,7 +9,7 @@ import os
 import sys
 import unittest
 
-from gi.repository import Gio
+from gi.repository import Gio, GLib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPT = os.path.join(HERE, "..", "..", "data", "nautilus", "valent-nautilus.py")
@@ -51,6 +51,50 @@ class SendToDevice(unittest.TestCase):
         self.assertEqual(args.get_type_string(), "(sava{sv})")
         name, params, platform = args.unpack()
         self.assertEqual((name, params, platform), ("share.uris", [["file:///home/u/a.jpg"]], {}))
+
+
+class FakeBus:
+    """Answers GetManagedObjects for the running bus names only."""
+
+    def __init__(self, running):
+        self.running = running
+        self.calls = []
+
+    def call_sync(self, name, path, iface, method, *_args):
+        self.calls.append((name, path))
+        if name not in self.running:
+            raise GLib.Error("not running")
+        return GLib.Variant("(a{oa{sa{sv}}})", ({
+            path + "/Device/a": {M.DEVICE_IFACE: {"Name": GLib.Variant("s", "Pixel"),
+                                                  "State": GLib.Variant("u", 3)}},
+        },))
+
+    def call(self, name, path, iface, method, args, *_rest):
+        self.calls.append(("share", name, path, method))
+
+
+class WhichValent(unittest.TestCase):
+    def test_tunas_build_is_used_when_it_runs(self):
+        bus = FakeBus({"org.tunaos.valent", "ca.andyholmes.Valent"})
+        valent = M._Valent(bus)
+        self.assertEqual(valent.devices(), [("/org/tunaos/valent/Device/a", "Pixel")])
+        valent.share("/org/tunaos/valent/Device/a", ["file:///a"])
+        self.assertEqual(bus.calls[-1], ("share", "org.tunaos.valent",
+                                         "/org/tunaos/valent/Device/a", "Activate"))
+
+    def test_upstreams_build_is_found_too(self):
+        bus = FakeBus({"ca.andyholmes.Valent"})
+        valent = M._Valent(bus)
+        self.assertEqual(valent.devices(), [("/ca/andyholmes/Valent/Device/a", "Pixel")])
+        self.assertEqual(bus.calls, [("org.tunaos.valent", "/org/tunaos/valent"),
+                                     ("ca.andyholmes.Valent", "/ca/andyholmes/Valent")])
+
+    def test_nothing_is_offered_or_sent_without_valent(self):
+        bus = FakeBus(set())
+        valent = M._Valent(bus)
+        self.assertEqual(valent.devices(), [])
+        valent.share("/x", ["file:///a"])
+        self.assertNotIn("share", [c[0] for c in bus.calls])
 
 
 if __name__ == "__main__":
