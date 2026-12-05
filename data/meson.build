@@ -76,3 +76,10 @@ dbus_file = configure_file(
     install_dir: join_paths(datadir, 'dbus-1', 'services'),
 )
 
+
+# Files: "Send to Device" (a nautilus-python extension, for the host)
+if get_option('nautilus_extension')
+  install_data('nautilus/valent-nautilus.py',
+    install_dir: join_paths(datadir, 'nautilus-python', 'extensions'),
+  )
+endif

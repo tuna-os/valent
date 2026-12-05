@@ -9,6 +9,12 @@ option('documentation',
         value: false,
 )
 
+option('nautilus_extension',
+  description: 'Install the Files (Nautilus) "Send to Device" extension',
+         type: 'boolean',
+        value: false,
+)
+
 option('introspection',
   description: 'Build introspection data',
          type: 'boolean',

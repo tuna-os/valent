@@ -126,6 +126,7 @@ test('Validate GSchema files', find_program('glib-compile-schemas'),
 subdir('fixtures')
 subdir('libvalent')
 subdir('plugins')
+subdir('nautilus')
 
 
 # Installed Tests
