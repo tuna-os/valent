@@ -174,6 +174,8 @@ json_glib_dep = dependency('json-glib-1.0', version: json_glib_version)
 libdex_dep  = dependency('libdex-1', version: libdex_version)
 libpeas_dep = dependency('libpeas-2', version: libpeas_version)
 libportal_dep = dependency('libportal', version: libportal_version)
+# xdp_session_request_clipboard() and friends arrived in libportal 0.10
+libportal_has_clipboard = libportal_dep.version().version_compare('>= 0.10')
 tinysparql_dep = dependency('tracker-sparql-3.0', version: tinysparql_version)
 
 # libvalent-contacts
@@ -258,6 +260,7 @@ config_h_dependencies = {
 foreach define, dep : config_h_dependencies
   config_h.set(define, dep.found())
 endforeach
+config_h.set('HAVE_LIBPORTAL_CLIPBOARD', libportal_has_clipboard)
 
 config_h_functions = {
   'HAVE_CLOCK_GETTIME': 'clock_gettime',

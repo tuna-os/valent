@@ -8,7 +8,9 @@
 #include <valent.h>
 
 #include "valent-xdp-background.h"
-#include "valent-xdp-clipboard.h"
+#ifdef HAVE_LIBPORTAL_CLIPBOARD
+# include "valent-xdp-clipboard.h"
+#endif /* HAVE_LIBPORTAL_CLIPBOARD */
 #include "valent-xdp-input.h"
 #include "valent-xdp-session.h"
 
@@ -31,11 +33,13 @@ valent_xdp_plugin_register_types (PeasObjectModule *module)
       peas_object_module_register_extension_type (module,
                                                   VALENT_TYPE_SESSION_ADAPTER,
                                                   VALENT_TYPE_XDP_SESSION);
+#ifdef HAVE_LIBPORTAL_CLIPBOARD
       /* Clipboard through the portals, where Mutter's private API is not
        * available to applications (see ValentXdpClipboard). */
       peas_object_module_register_extension_type (module,
                                                   VALENT_TYPE_CLIPBOARD_ADAPTER,
                                                   VALENT_TYPE_XDP_CLIPBOARD);
+#endif /* HAVE_LIBPORTAL_CLIPBOARD */
     }
 }
 

@@ -18,11 +18,14 @@ endif
 plugin_xdp_sources = files([
   'xdp-plugin.c',
   'valent-xdp-background.c',
-  'valent-xdp-clipboard.c',
   'valent-xdp-input.c',
   'valent-xdp-session.c',
   'valent-xdp-utils.c',
 ])
+
+if libportal_has_clipboard
+  plugin_xdp_sources += files(['valent-xdp-clipboard.c'])
+endif
 
 if libei_dep.found() and xkbcommon_dep.found()
   plugin_xdp_deps += [libei_dep, xkbcommon_dep]

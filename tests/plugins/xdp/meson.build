@@ -13,9 +13,10 @@ plugin_xdp_test_deps = [
   plugin_xdp_deps,
 ]
 
-plugin_xdp_tests = {
-  'test-xdp-clipboard': mock_portal,
-}
+plugin_xdp_tests = {}
+if libportal_has_clipboard
+  plugin_xdp_tests += {'test-xdp-clipboard': mock_portal}
+endif
 
 foreach test, test_wrapper : plugin_xdp_tests
   plugin_xdp_tests_env = [
