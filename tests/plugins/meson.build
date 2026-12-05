@@ -28,7 +28,7 @@ plugin_tests = [
   'sms',
   'systemvolume',
   'telephony',
-  # 'xdp',
+  'xdp',
 ]
 
 if get_option('plugins')

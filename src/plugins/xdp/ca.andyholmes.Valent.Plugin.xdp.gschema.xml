@@ -11,5 +11,8 @@
     <key name="session-token" type="s">
       <default>''</default>
     </key>
+    <key name="clipboard-session-token" type="s">
+      <default>''</default>
+    </key>
   </schema>
 </schemalist>

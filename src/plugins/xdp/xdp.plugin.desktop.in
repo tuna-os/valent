@@ -13,6 +13,7 @@ Copyright=Copyright © Andy Holmes
 Version=@PLUGINS_VERSION@
 Website=https://valent.andyholmes.ca
 Help=https://valent.andyholmes.ca/help
+X-ClipboardAdapterPriority=50
 X-InputAdapterPriority=100
 X-SessionAdapterPriority=200
 
