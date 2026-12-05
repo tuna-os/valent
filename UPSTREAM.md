@@ -28,9 +28,10 @@ main).
 ## Build and release
 
 Tuna's build carries its own app id, `org.tunaos.valent` (meson option
-`application_id`), as tuna-os/blueshell does: Flathub's
-`ca.andyholmes.Valent` is Andy Holmes' own package, and a fork published
-under the same id would be a rival build of his app. Valent's D-Bus API
+`application_id`), as tuna-os/blueshell does: `ca.andyholmes.Valent` is
+Andy Holmes' own nightly Flatpak (valent.andyholmes.ca; Valent is not on
+Flathub), and a fork published under the same id would be a rival build
+of his app. Valent's D-Bus API
 (the `ca.andyholmes.Valent.Device` interface, the device actions) is
 unchanged; only the bus name and object path follow the app id
 (`org.tunaos.valent`, `/org/tunaos/valent`). tuna-desktop's tile and the
@@ -44,7 +45,7 @@ installs that tarball as extra-data and follows new releases; Ohio
 preinstalls `org.tunaos.valent` from FlatPark. Nothing is published to any
 other remote or registry.
 
-Moving from Flathub's build keeps nothing automatically, because Flatpak
+Moving from upstream's nightly Flatpak keeps nothing automatically, because Flatpak
 keys app data on the id: copy `~/.var/app/ca.andyholmes.Valent/config/valent`
 and `~/.var/app/ca.andyholmes.Valent/data/valent` to the same places under
 `~/.var/app/org.tunaos.valent/` before the first start, or pair again.
