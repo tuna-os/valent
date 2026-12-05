@@ -4,7 +4,7 @@
 # Build tuna-os/valent (tuna/main) as a Flatpak under Tuna's own app id,
 # org.tunaos.valent, and export the built /app tree as a per-arch tarball.
 # A tuna-v* tag attaches the tarballs to that tag's GitHub release, which
-# FlatPark (tuna-os/flatpark, registry/org.tunaos.valent) installs as
+# FlatPark (flatpark/flatpark, registry/org.tunaos.valent) installs as
 # extra-data, as it does for tuna-os/blueshell. Nothing is pushed to any
 # registry or Flatpak remote from here. See UPSTREAM.md.
 name: Tuna Release

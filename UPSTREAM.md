@@ -40,7 +40,7 @@ Files extension look for Tuna's build first and upstream's second.
 `.github/workflows/tuna-release.yml` builds `tuna/main` as a Flatpak on
 every push and pull request. A `tuna-v<version>` tag attaches the exported
 `/app` tree (`valent-x86_64.tar.gz`, `valent-aarch64.tar.gz`) to that tag's
-GitHub release. FlatPark (tuna-os/flatpark, `registry/org.tunaos.valent`)
+GitHub release. FlatPark (flatpark/flatpark, `registry/org.tunaos.valent`, #1852)
 installs that tarball as extra-data and follows new releases; Ohio
 preinstalls `org.tunaos.valent` from FlatPark. Nothing is published to any
 other remote or registry.
