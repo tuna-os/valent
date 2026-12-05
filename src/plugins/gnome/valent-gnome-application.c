@@ -71,6 +71,27 @@ main_window_action (GSimpleAction *action,
                                       parameter);
 }
 
+/*
+ * Open the preferences, on top of the main window, so a desktop shell can
+ * offer "Valent Settings" without reaching into the window's own actions.
+ */
+static void
+preferences_action (GSimpleAction *action,
+                    GVariant      *parameter,
+                    gpointer       user_data)
+{
+  ValentGNOMEApplication *self = VALENT_GNOME_APPLICATION (user_data);
+  g_autoptr (GVariant) page = NULL;
+
+  g_assert (VALENT_IS_GNOME_APPLICATION (self));
+
+  page = g_variant_ref_sink (g_variant_new_string ("main"));
+  main_window_action (NULL, page, self);
+  gtk_widget_activate_action (GTK_WIDGET (self->main_window),
+                              "win.preferences",
+                              NULL);
+}
+
 static void
 input_remote_action (GSimpleAction *action,
                      GVariant      *parameter,
@@ -188,6 +209,7 @@ static const GActionEntry app_actions[] = {
   { "input-remote",    input_remote_action,    NULL, NULL, NULL },
   { "media-window",    media_window_action,    NULL, NULL, NULL },
   { "messages-window", messages_window_action, NULL, NULL, NULL },
+  { "preferences",     preferences_action,     NULL, NULL, NULL },
   { "share-dialog",    share_dialog_action,    NULL, NULL, NULL },
   { "window",          main_window_action,     "s",  NULL, NULL },
 };
