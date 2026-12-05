@@ -20,9 +20,9 @@ main).
 
 | Change | Why Tuna needs it | Upstream | State |
 |---|---|---|---|
-| Clipboard adapter over the XDG portals (RemoteDesktop + Clipboard), with the portal's consent | Valent's GNOME adapter uses Mutter's private `org.gnome.Mutter.RemoteDesktop` clipboard. Tuna's compositor lets only the trusted portal backend open RemoteDesktop sessions, so clipboard sync does nothing under Tuna (and wlroots) | andyholmes/valent#624 (open) | planned |
-| Files "Send to device" (a Nautilus extension calling the device's `share.uris`) | GSConnect had `nautilus-gsconnect.py`; Valent has none | feature request to file once proven | planned |
-| An `app.preferences` action | Desktop shells can only open the main window (`app.window`), not preferences | small upstream request | planned |
+| Clipboard adapter over the XDG portals (RemoteDesktop + Clipboard), with the portal's consent (`feat(xdp)`) | Valent's GNOME adapter uses Mutter's private `org.gnome.Mutter.RemoteDesktop` clipboard. Tuna's compositor lets only the trusted portal backend open RemoteDesktop sessions, so clipboard sync does nothing under Tuna (and wlroots) | andyholmes/valent#624 (open) | done, tested (`test-xdp-clipboard`); to prove on Tuna |
+| Files "Send to device" (a Nautilus extension calling the device's `share.uris`, `feat(nautilus)`) | GSConnect had `nautilus-gsconnect.py`; Valent has none | feature request to file once proven | done, tested (`test-valent-nautilus`); to prove on Tuna |
+| An `app.preferences` action (`feat(gnome)`) | Desktop shells can only open the main window (`app.window`), not preferences | small upstream request | done, tested (`test-gnome-application`) |
 | Import a GSConnect identity and its paired devices | GSConnect users must re-pair today | to discuss upstream | maybe |
 
 ## Build
