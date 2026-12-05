@@ -341,8 +341,8 @@
                 {
                     "type": "git",
                     "url": "https://github.com/flatpak/libportal.git",
-                    "commit": "8f5dc8d192f6e31dafe69e35219e3b707bde71ce",
-                    "tag": "0.9.1",
+                    "commit": "c23024018c8eb076549a1517fcb2d7f80d3e2ed5",
+                    "tag": "0.10.0",
                     "x-checker-data": {
                         "type": "anitya",
                         "project-id": 230124,
