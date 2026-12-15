@@ -36,7 +36,7 @@ jobs:
       matrix:
         arch: [x86_64, aarch64]
     container:
-      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-49
+      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51
       options: --privileged
     steps:
       - uses: actions/checkout@v6
@@ -51,6 +51,19 @@ jobs:
           with open("build-aux/flatpak/ca.andyholmes.Valent.json") as f:
               manifest = json.load(f)
           manifest["app-id"] = os.environ["APP_ID"]
+          # FlatPark builds every GNOME app on the current runtime major;
+          # upstream's manifest still names 49. Keep this in step with the
+          # builder image above.
+          manifest["runtime-version"] = "51"
+          # The release ships only the app ref's /app tree, so locales split
+          # into a .Locale extension would be lost (share/locale would be
+          # dangling links into share/runtime/locale). Keep them in /app.
+          manifest["separate-locales"] = False
+          # Build-only files the installed app never reads.
+          manifest.setdefault("cleanup", []).extend([
+              "/include", "/lib/pkgconfig", "/lib/cmake",
+              "/share/gir-1.0", "/share/vala",
+          ])
           valent = next(m for m in manifest["modules"]
                         if isinstance(m, dict) and m.get("name") == "valent")
           valent["sources"] = [{"type": "dir", "path": "."}]
@@ -76,6 +89,9 @@ jobs:
           ostree --repo=repo checkout -U "app/${APP_ID}/${{ matrix.arch }}/master" tree
           test -x tree/files/bin/valent
           test -f "tree/files/share/dbus-1/services/${APP_ID}.service"
+          # Translations must be in the tree itself (separate-locales: false).
+          test -n "$(find tree/files/share/locale -name 'valent.mo' -print -quit)"
+          python3 -c 'import json,sys; sys.exit(json.load(open("tree/files/manifest.json"))["runtime-version"] != "51")'
           tar -C tree/files -czf "valent-${{ matrix.arch }}.tar.gz" .
 
       - uses: actions/upload-artifact@v7
