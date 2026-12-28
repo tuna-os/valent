@@ -80,7 +80,7 @@ valent_xdp_background_request (ValentXdpBackground *self)
   xdp_portal_request_background (valent_xdp_get_default (),
                                  parent,
                                  _("Valent wants to run as a service"),
-                                 command_line,
+                                 g_steal_pointer (&command_line),
                                  flags,
                                  destroy,
                                  xdp_portal_request_background_cb,
