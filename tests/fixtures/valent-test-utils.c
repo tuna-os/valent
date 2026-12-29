@@ -6,6 +6,7 @@
 #include <sys/socket.h>
 
 #include <json-glib/json-glib.h>
+#include <libdex.h>
 #include <valent.h>
 
 #include "valent-mock-channel.h"
@@ -42,6 +43,7 @@ valent_test_init (int    *argcp,
 
   g_content_type_set_mime_dirs (NULL);
   g_test_init (argcp, argvp, G_TEST_OPTION_ISOLATE_DIRS, NULL);
+  dex_init ();
 
   /* GIO extensions
    */
