@@ -81,7 +81,8 @@ jobs:
     needs: [pre-test]
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/${{ github.repository }}:${{ github.base_ref }}
+      # The fork publishes no image, and `tuna/main` is not a valid tag
+      image: ghcr.io/andyholmes/valent:main
 
     steps:
       - name: Checkout
@@ -108,7 +109,8 @@ jobs:
     needs: [pre-test]
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/${{ github.repository }}:${{ github.base_ref }}
+      # The fork publishes no image, and `tuna/main` is not a valid tag
+      image: ghcr.io/andyholmes/valent:main
 
     strategy:
       matrix:
@@ -154,7 +156,8 @@ jobs:
     needs: [pre-test]
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/${{ github.repository }}:${{ github.base_ref }}
+      # The fork publishes no image, and `tuna/main` is not a valid tag
+      image: ghcr.io/andyholmes/valent:main
 
     strategy:
       matrix:
@@ -212,7 +215,8 @@ jobs:
     needs: [pre-test]
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/${{ github.repository }}:${{ github.base_ref }}
+      # The fork publishes no image, and `tuna/main` is not a valid tag
+      image: ghcr.io/andyholmes/valent:main
 
     steps:
       - name: Checkout
