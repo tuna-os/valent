@@ -15,6 +15,7 @@ leakNoVarFunctionCall:src/libvalent/notifications/valent-notification.c:782
 leakNoVarFunctionCall:src/libvalent/notifications/valent-notification.c:787
 leakNoVarFunctionCall:src/libvalent/notifications/valent-notification.c:806
 leakNoVarFunctionCall:src/libvalent/notifications/valent-notification.c:810
+memleak:src/libvalent/notifications/valent-notification.c:697
 
 # tests/plugins/bluez/
 memleak:tests/plugins/bluez/test-bluez-plugin.c:183
