@@ -22,3 +22,6 @@ leak:_postprocess_rule
 leak:tracker-string-builder.c
 leak:tracker-sparql-types.c
 
+# libportal leaks the strings its clipboard signal handlers read
+leak:on_selection_owner_changed
+leak:on_selection_transfer
